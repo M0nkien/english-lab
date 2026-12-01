@@ -1,0 +1,452 @@
+// Slovník: anglické slovo | slovenský význam. Pridávaj ďalšie riadky.
+const rawWords = `Slowness|Pomalosť – nízka rýchlosť.
+Concept|Pojem, koncept – základná myšlienka.
+Generous|Štedrý, veľkorysý.
+Negative|Negatívny, záporný.
+Bright|Jasný, svetlý alebo bystrý.
+Brighter|Jasnejší alebo bystrejší.
+Overview|Prehľad, stručné zhrnutie.
+Engineer|Inžinier, technický odborník.
+Wrestler|Zápasník.
+Lecture|Prednáška.
+Prepared|Pripravený, nachystaný.
+Referred|Odkázal, odporučil alebo spomenul.
+Assume|Predpokladať bez overenia.
+Suggest|Navrhnúť alebo odporučiť.
+Support|Podpora; podporovať, pomáhať.
+Transfer|Prenos, presun, prevod.
+Convert|Previesť, premeniť.
+Connect|Spojiť alebo pripojiť.
+Customer|Zákazník.
+Context|Kontext, súvislosti.
+Annual|Ročný, každoročný.
+Tolerant|Tolerantný, znášanlivý.
+Radical|Radikálny, zásadný.
+Pursuit|Prenasledovanie alebo úsilie o cieľ.
+Ritual|Rituál, obrad.
+Charging|Nabíjanie; aj účtovanie poplatku.
+Fixture|Pevná súčasť; naplánovaný zápas.
+Referee|Rozhodca v športovom zápase.
+Dentist|Zubár.
+Dialect|Nárečie.
+Appetite|Chuť do jedla.
+Applaud|Tlieskať, prejaviť uznanie.
+Smash|Rozbiť alebo prudko udrieť.
+Smooth|Hladký, jemný alebo plynulý.
+Spotless|Dokonale čistý, bez škvrny.
+Trust|Dôverovať, veriť.
+Ghosts|Duchovia.
+Flow|Tok, prúdenie, plynúť.
+Flown|Letel, odletel – tretí tvar fly.
+Flower|Kvet.
+Bottle|Fľaša.
+Cluster|Zhluk, skupina.
+Muscle|Sval.
+Lunch|Obed.
+Insect|Hmyz.
+Pyramid|Pyramída.
+Helmet|Prilba.
+Velvet|Zamat.
+System|Systém.
+Journal|Denník alebo odborný časopis.
+Nap|Zdriemnutie, krátky spánok.
+Feat|Pozoruhodný výkon, úspech.
+Fury|Zúrivosť, prudký hnev.
+Glare|Zazerať; aj oslňujúce svetlo.
+Gaze|Uprený pohľad, zahľadieť sa.
+Stare|Civieť, uprene sa pozerať.
+Glance|Letmý, krátky pohľad.
+Peek|Nakuknúť, pozrieť sa potajomky.
+Watch|Sledovať, pozorovať.
+See|Vidieť.
+Look|Pozerať sa; pohľad, vzhľad.
+Eye|Oko.
+Observe|Pozorovať.
+Notice|Všimnúť si, zaregistrovať.
+Intensely|Intenzívne, silno, sústredene.
+Hunter|Lovec, poľovník.
+Predator|Predátor, dravec.
+Creature|Tvor, bytosť.
+Beast|Šelma, zviera alebo netvor.
+Wildlife|Voľne žijúce živočíchy.
+Panther|Panter; často čierny leopard alebo jaguár.
+Lion|Lev.
+Tiger|Tiger.
+Wolf|Vlk.
+Fox|Líška.
+Owl|Sova.
+Angel|Anjel.
+Spirit|Duch, nálada; aj liehovina.
+Guardian|Strážca, ochranca.
+Moon|Mesiac – prirodzená družica Zeme.
+Midnight|Polnoc.
+Dream|Sen, snívať.
+Strawberry|Jahoda.
+Blueberry|Čučoriedka.
+Raspberry|Malina.
+Cranberry|Brusnica.
+Blackberry|Černica.
+Caramel|Karamel.
+Pie|Koláč, často s náplňou.
+Cake|Koláč alebo torta.
+Pumpkin|Tekvica.
+Fruit|Ovocie.
+Bag|Taška, vrece.
+Handbag|Kabelka.
+Wallet|Peňaženka.
+Pocket|Vrecko na oblečení.
+Backpack|Batoh, ruksak.
+Briefcase|Aktovka na dokumenty.
+Suitcase|Cestovný kufor.
+Luggage|Batožina.
+Discount|Zľava; znížiť cenu.
+Navigate|Navigovať, orientovať sa.
+Filament|Vlákno, materiál do 3D tlačiarne.
+Conclave|Konkláve, uzavreté zhromaždenie.
+Climate|Klíma, podnebie.
+Concepts|Pojmy, koncepty.
+Cements|Upevňuje, spevňuje; cementy.
+Cinemas|Kiná.
+Trance|Tranz, hypnotický stav; hudobný žáner.
+Ranger|Strážca prírody, lesný strážca.
+Miners|Baníci.
+Peanut|Arašid, burský oriešok.
+Talks|Rozhovory, rokovania; rozpráva.
+Anger|Hnev, zlosť.
+Proud|Hrdý, pyšný.
+Beach|Pláž.
+Heavy|Ťažký.
+Heave|Zdvíhať s námahou.
+Weave|Tkať, prepletať.
+Chafe|Odierať, dráždiť.
+Tail|Chvost; koncová časť.
+Hurt|Ublížiť, zraniť, bolieť.
+Love|Láska; milovať.
+Turn|Otočiť, odbočiť; ťah, poradie.
+Tips|Rady, tipy; prepitné.
+Ask|Opýtať sa, požiadať.
+Aim|Cieľ; mieriť.
+Ash|Popol, jaseň.
+Rat|Potkan.
+Pet|Domáce zvieratko; hladkať.
+Lad|Chlapec, mladík.
+Act|Konať, hrať; čin.
+And|A – spojka.
+Vacation|Dovolenka, prázdniny (najmä USA).
+Holiday|Dovolenka, sviatok.
+Reunion|Opätovné stretnutie.
+House|Dom.
+Sky|Obloha.
+Wind|Vietor.
+City|Mesto.
+Christmas|Vianoce.
+Three|Tri.
+Family|Rodina.
+Weekend|Víkend.
+Trip|Výlet, cesta.
+Journey|Cesta, putovanie.
+Travel|Cestovať, cestovanie.
+Getaway|Krátka dovolenka, únik.
+Break|Prestávka, voľno.
+Resort|Dovolenkové stredisko.
+Camping|Kempovanie, stanovanie.
+Destination|Cieľová destinácia.
+Cottage|Chata, chalupa.
+Ghost|Duch, prízrak.
+God|Boh.
+Demon|Démon.
+Cat|Mačka.
+Dog|Pes.
+Cow|Krava.
+Man|Muž, človek.
+Animal|Zviera.
+Gun|Strelná zbraň.
+Soul|Duša.
+Phantom|Fantóm, prízrak.
+Shadow|Tieň.
+Umbrella|Dáždnik.
+Dressing|Obliekanie; dresing alebo obväz.
+Beatings|Výprasky, bitky.
+Hastings|Vlastné meno, názov anglického mesta.
+Gunner|Strelec, delostrelec.
+Duster|Prachovka.
+Pucker|Našpúliť pery, zvrásniť.
+Murder|Vražda; zavraždiť.
+Rudder|Kormidlo.
+Judder|Trhavo sa pohybovať, vibrovať.
+Honor|Česť, pocta; uctiť si.
+Hoofs|Kopytá; bežný tvar je aj hooves.
+Holes|Diery, otvory.
+Shooter|Strelec; žáner strieľačiek.
+Hacker|Hacker, človek skúmajúci počítačové systémy.
+Cheater|Podvodník, človek porušujúci pravidlá.
+Attacker|Útočník.
+Gamer|Hráč počítačových hier.
+Woman|Žena.
+Husband|Manžel.
+Wife|Manželka.
+Pilot|Pilot, letec.
+Work|Práca, pracovať.
+Flame|Plameň.
+Person|Osoba, človek.
+Gentleman|Džentlmen, pán.
+Channel|Kanál – televízny, vodný alebo komunikačný.
+Chattel|Hnuteľný majetok.
+Flowers|Kvety.
+Hambles|Zriedkavé slovo: kríva alebo mrzačí.
+Leveled|Vyrovnaný, zarovnaný.
+Covert|Tajný, utajený.
+Towers|Veže.
+Jingle|Znelka; cinkať.
+Notion|Pojem, predstava.
+Motion|Pohyb; formálny návrh.
+Potion|Elixír, čarovný nápoj.
+Flour|Múka.
+Lever|Páka.
+Pulls|Ťahá, priťahuje.
+Comps|Skrátené pomenovanie napr. porovnateľných položiek alebo bezplatných služieb.
+Draws|Kreslí, ťahá; remízy alebo žrebovania.
+East|Východ – svetová strana.
+Bike|Bicykel, neformálne aj motorka.
+Eyes|Oči.
+Epos|Epos, rozsiahle epické dielo.
+Retention|Uchovanie, zadržiavanie.
+Suspension|Odpruženie; pozastavenie; suspenzia.
+Engine|Motor.
+Piston|Piest.
+Oil|Olej, ropa.
+Compression|Stlačenie, kompresia.
+Pressure|Tlak.
+Unlikely|Nepravdepodobný.
+Leveling|Vyrovnávanie, zarovnávanie.
+Telegram|Telegrafická správa.
+Regard|Považovať; úcta, ohľad.
+Houser|Zriedkavé označenie človeka, ktorý ubytováva.
+Resets|Resetuje, obnovuje pôvodný stav.
+Rework|Prepracovať, prerobiť.
+Report|Správa, hlásenie; oznámiť.
+Reborn|Znovuzrodený.
+Ceremony|Obrad, slávnosť.
+Charcoal|Drevené uhlie.
+Gallery|Galéria.
+Tycoons|Magnáti, vplyvní podnikatelia.
+Cyprian|Cyperský; aj meno Cyprián.
+Pythons|Pytóny.
+Rachets|Zriedkavá podoba slova ratchets – račne.
+Patches|Záplaty, nášivky; opravy softvéru.
+Fountain|Fontána, vodotrysk.
+Computer|Počítač.
+November|November.
+Wafflers|Nerozhodní ľudia; ľudia hovoriaci zdĺhavo a neurčito.
+Birth|Narodenie, pôrod.
+Daughter|Dcéra.
+Father|Otec.
+Baby|Bábätko.
+Grandpa|Dedko.
+Uncle|Strýko, ujo.
+Newborn|Novorodenec.
+Mother|Matka.
+Child|Dieťa.
+Couple|Pár, dvojica.
+Kid|Dieťa, decko.
+Pleasure|Potešenie, radosť.
+Theater|Divadlo (americký pravopis).
+Number|Číslo, počet.
+Forest|Les.
+Hustle|Ponáhľať sa; usilovne pracovať.
+Rumble|Dunenie, hrmenie; potýčka.
+Lumber|Rezivo; nemotorne kráčať.
+Dumber|Hlúpejší.
+Convince|Presvedčiť.
+Converts|Premieňa, konvertuje.
+Coincide|Zhodovať sa, nastať súčasne.
+Soprano|Soprán, sopranistka.
+Pockets|Vrecká.
+Sockets|Zásuvky, konektory.
+Ballot|Hlasovací lístok; hlasovanie.
+Glower|Zazerať, mračiť sa.
+Lofter|Zriedkavé slovo odvodené od loft; význam závisí od kontextu.
+Terror|Hrôza, des.
+Butler|Komorník.
+Course|Kurz, predmet, priebeh alebo smer.
+Swords|Meče.
+Corpse|Mŕtvola.
+Alien|Mimozemšťan; cudzí.
+Monkey|Opica.
+Merchant|Obchodník, predajca.
+Protects|Chráni.
+Terminal|Terminál; konečný.
+Critic|Kritik.
+Chocks|Zaisťovacie kliny.
+Church|Kostol; cirkev.
+Pillow|Vankúš.
+Blanket|Deka, prikrývka.
+Quilt|Prešívaná prikrývka.
+Cuddle|Túliť sa, maznať sa.
+Diaper|Plienka.
+Hug|Objatie, objať.
+Cot|Detská postieľka (UK); skladacie lôžko (USA).
+Shirt|Košeľa.
+Pajama|Pyžamový; pajamas znamená pyžamo.
+Sit|Sedieť, sadnúť si.
+Sock|Ponožka.
+Zipper|Zips.
+Skirt|Sukňa.
+Head|Hlava.
+Implicit|Implicitný, nepriamo naznačený.
+Explicit|Výslovne vyjadrený.
+Marriage|Manželstvo.
+Persist|Vytrvať, pokračovať napriek ťažkostiam.
+Bridges|Mosty.
+Madders|Mareny – rastliny používané na výrobu farbiva.
+Sacred|Posvätný, svätý.
+Driver|Vodič; ovládač zariadenia.
+Marred|Poškodený, narušený.
+Padder|Niekto, kto pridáva výplň alebo navyšuje obsah.
+Marital|Manželský.
+Divorce|Rozvod; rozviesť sa.
+Wedding|Svadba.
+Marry|Oženiť sa, vydať sa.
+Spouse|Manžel alebo manželka.
+Relationship|Vzťah.
+Bride|Nevesta.
+Epically|Epicky, veľkolepo.
+Humblers|Tí, ktorí niekoho pokorujú; zriedkavý výraz.
+Leftover|Zvyšok; zostávajúci.
+Elephant|Slon.
+Science|Veda.
+Hustler|Podnikavý človek; v inom kontexte podvodník.
+Giraffe|Žirafa.
+Sweater|Sveter.
+Seconds|Sekundy; ďalšie porcie jedla.
+Banana|Banán.
+Gammer|Staršia žena – zastaraný výraz.
+Hamble|Zriedkavé historické sloveso, napr. zmrzačiť.
+Baller|Basketbalista; slangovo úspešný frajer.
+Badass|Drsňák, frajer – neformálny, vulgárny výraz.
+Photographer|Fotograf, fotografka.
+Architect|Architekt.
+Magazine|Časopis.
+Designer|Dizajnér, návrhár.
+Shoot|Strieľať; fotografovať, natáčať.
+Realtor|Realitný maklér (v USA člen profesijného združenia).
+Activist|Aktivista.
+Device|Zariadenie.
+Taper|Postupne zužovať alebo znižovať.
+Ranch|Ranč.
+Contract|Zmluva; uzatvoriť zmluvu.
+Contrast|Kontrast, rozdiel.
+Trusts|Dôveruje; trusty.
+Twerking|Twerkovanie, druh tanca.
+Insiders|Ľudia s internými informáciami.
+Cleaner|Čistič, upratovač.
+Cleaners|Čistiace prostriedky alebo upratovači.
+Drummer|Bubeník.
+Brights|Jasné farby; diaľkové svetlá.
+Petrols|Druhy benzínu.
+Legends|Legendy.
+Trunks|Kmene, choboty; kufre.
+Sprout|Klíčiť; výhonok.
+Spirits|Duchovia; nálada; liehoviny.
+Suggests|Navrhuje, naznačuje.
+Globe|Glóbus; zemeguľa.
+Glede|Zastarané pomenovanie dravého vtáka.
+Teacher|Učiteľ.
+Thunder|Hrom, hrmenie.
+Trudged|Kráčal ťažkopádne alebo namáhavo.
+Thunders|Hrmenia; hrmí.
+Wildfire|Lesný alebo nekontrolovaný požiar.
+Drown|Utopenie sa; utopiť sa.
+Reset|Obnoviť pôvodný stav.
+Tweet|Krátky príspevok; čvirikanie.
+Traits|Vlastnosti, črty.
+Toilet|Toaleta.
+Converts|Premieňa; konvertuje.
+Concerts|Koncerty.
+Wafflers|Nerozhodní ľudia.
+Shown|Ukázaný – tretí tvar slovesa show.
+Sport|Šport.
+Sleep|Spánok; spať.
+Sushi|Suši.
+Bolete|Hríb.
+Upload|Nahrať súbor na server.
+Rockets|Rakety.
+Brockets|Malé jelene rodu Mazama.
+Bicycles|Bicykle.
+Ghosting|Náhle prerušenie komunikácie bez vysvetlenia.
+Balloon|Balón.
+Lumen|Lúmen – jednotka svetelného toku.
+Lumens|Lúmeny.
+Summer|Leto.
+Summers|Letá.
+Puberty|Puberta.
+Polonium|Polónium – chemický prvok.
+Galactic|Galaktický.
+Charisma|Charizma.
+Customer|Zákazník.
+Telnet|Sieťový protokol na vzdialený prístup.
+Gloves|Rukavice.
+Fruiter|Ovocná rastlina alebo obchodník s ovocím; zriedkavé slovo.
+Follows|Nasleduje, sleduje.
+Gunners|Strelci, delostrelci.
+Ferment|Kvasiť; kvasenie.
+Pictures|Obrázky, fotografie.
+Flume|Žľab, vodný kanál.
+Fell|Spadol – minulý čas fall; aj zoťať.
+Fest|Festival, oslava.
+Demand|Požadovať; dopyt.
+Lasers|Lasery.
+Sesame|Sezam.
+Conceit|Márnivosť, namyslenosť.
+Connect|Pripojiť, spojiť.
+Brighter|Jasnejší.
+Sack|Vrece; prepustiť.
+Tote|Nosiť; veľká taška.
+Satchel|Brašna, aktovka.
+Guava|Guava, tropické ovocie.
+Chemise|Spodná košeľa alebo jednoduché voľné šaty.
+Cherry|Čerešňa.
+Apple|Jablko.
+Berry|Bobuľové ovocie.
+Food|Jedlo.
+Red|Červený.
+Electricity|Elektrina.
+Venus|Venuša.
+Star|Hviezda.
+Planet|Planéta.
+Bat|Netopier; pálka.
+Rap|Rap; zaklopať.
+Pat|Potľapkať.
+Let|Dovoliť, nechať.
+Get|Dostať, získať.
+Gap|Medzera, rozdiel.
+Fap|Vulgárny slangový výraz pre masturbáciu.
+Raps|Rapuje; zaklopania.
+Burn|Horieť, popáliť.
+Led|Viedol – minulý čas lead.
+Hem|Lem; olemovať.
+Pot|Hrniec, nádoba.
+Receipts|Účtenky, potvrdenia o platbe.
+Weather|Počasie.
+Environment|Životné prostredie.
+Temperature|Teplota.
+Humidity|Vlhkosť.
+Drought|Sucho.
+Flood|Povodeň.
+Rainfall|Dažďové zrážky.
+Forecast|Predpoveď.
+Sale|Výpredaj, predaj.
+Offer|Ponuka; ponúknuť.
+Bargain|Výhodná kúpa.
+Coupon|Kupón.
+Price|Cena.
+Purchase|Nákup; kúpiť.
+Affordable|Cenovo dostupný.
+Expensive|Drahý.
+Cheap|Lacný.
+Refund|Vrátenie peňazí.
+Receipt|Účtenka.`;
+// Duplicity sa odstránia; prvý preklad zostáva zachovaný.
+const WORDS = [...new Map(rawWords.trim().split('\n').map(line => {
+  const [en, sk] = line.split('|'); return {id:en.toLowerCase(),en,sk};
+}).reverse().map(w=>[w.id,w])).values()].sort((a,b)=>a.en.localeCompare(b.en,'en'));
