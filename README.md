@@ -1,10 +1,14 @@
-# English Lab
-Statická stránka na učenie slovíčok z Wordless a Clueless. Bez knižníc, databázy a výslovnosti.
+# English Lab v2
+Statická stránka na učenie angličtiny. Bez databázy, prihlasovania a výslovnosti.
 
-## Spustenie
-Otvor index.html v prehliadači. Na GitHub Pages nahraj všetky štyri zdrojové súbory do koreňa repozitára. V Settings → Pages zvoľ Deploy from a branch, main, / (root), Save.
+## Aktualizácia
+Nahraď `index.html`, `style.css`, `app.js`, `words.js` v koreňovom priečinku existujúceho GitHub repozitára. Pôvodný kľúč localStorage zostáva rovnaký.
 
-## Pridávanie slov
-V words.js pridaj do rawWords riadok `New word|Slovenský preklad a vysvetlenie.`. Nepoužívaj v samotnom preklade oddeľovač `|` ani spätný apostrof. Duplicity sa odstránia automaticky.
+## Moje slovíčka
+Pridávaj, upravuj a odstraňuj vlastné slová. Príklad vety je nepovinný. Hromadný import používa `English|Slovensky|Príklad|Kategória` (posledné dve položky sú nepovinné). JSON export sa dá importovať späť. Duplicity sa preskočia; pôvodné slová ani pokrok sa pri importe neprepisujú.
 
-Pokrok a obľúbené slová sa ukladajú do localStorage daného prehliadača. Predchádzajúce výsledky z ChatGPT sa automaticky neprenášajú. Slovník obsahuje pôvodný balík 100 kartičiek, výber ďalších slov z hier a súvisiace výrazy. Veľmi urážlivá rasistická nadávka zo screenshotu nie je zaradená do bežného precvičovania.
+## Kategórie
+Wordless, Clueless, Škola, Cestovanie, Bežná angličtina, Informatika, Nezaradené. Pôvodné slová začínajú ako Nezaradené; kategóriu môžeš nastaviť v slovníku. Kategórie môžeš vybrať v slovníku, kartičkách, teste a písaní.
+
+## Ukladanie
+Zmeny a pokrok sa automaticky ukladajú v localStorage na rovnakej adrese a v rovnakom prehliadači. Neprenášajú sa na GitHub ani iné zariadenia. Export slovníka zálohuje slová a ich kategórie, nie štatistiky učenia. Pri importe sa existujúce slová preskočia vrátane ich kategórií.
