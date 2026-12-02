@@ -445,7 +445,31 @@ Affordable|Cenovo dostupný.
 Expensive|Drahý.
 Cheap|Lacný.
 Refund|Vrátenie peňazí.
-Receipt|Účtenka.`;
+Receipt|Účtenka.
+Lip|Pera, okraj nádoby.
+Bug|Chrobák, hmyz; chyba v programe.
+Dol|Zriedkavé označenie jednotky intenzity bolesti.
+Fuse|Poistka; spojiť, zliať.
+Fast|Rýchly, rýchlo; postiť sa.
+Fist|Päsť, zovretá ruka.
+Erase|Vymazať, odstrániť.
+First|Prvý, najprv.
+Level|Úroveň, stupeň; vyrovnať.
+Heads|Hlavy; strana mince s hlavou.
+Depth|Hĺbka.
+Change|Zmena, zmeniť; drobné peniaze.
+Pulser|Generátor impulzov.
+Severs|Oddeľuje, pretína, prerušuje.
+String|Šnúrka, struna; textový reťazec.
+Stress|Stres, napätie; zdôrazniť.
+Workers|Pracovníci, robotníci.
+Working|Pracujúci, fungujúci.
+Warning|Varovanie, výstraha, upozornenie.
+Oversize|Nadmerná veľkosť, nadrozmerný.
+Lobsters|Homáre, morské kôrovce.
+Murdered|Zavraždený, zavraždil.
+Imposter|Podvodník, osoba vydávajúca sa za niekoho iného.
+`;
 // Duplicity sa odstránia; prvý preklad zostáva zachovaný.
 const WORDS = [...new Map(rawWords.trim().split('\n').map(line => {
   const [en, sk] = line.split('|'); return {id:en.toLowerCase(),en,sk};
