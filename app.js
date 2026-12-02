@@ -22,8 +22,58 @@ function el(tag,txt,cls){const node=document.createElement(tag);if(txt!==undefin
 function shuffle(list){const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 const pick=list=>list[Math.floor(Math.random()*list.length)];
 function normalize(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();}
-function show(page){document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!==page);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='dictionary')dictionary();if(page==='mywords')renderCustom();if(page==='favorites')renderWords('favList',WORDS.filter(w=>state.favorites.includes(w.id)));if(page==='mistakes')renderWords('mistakeList',WORDS.filter(w=>state.mistakes.includes(w.id)));if(page==='cards'&&!cardQueue.length)initCards();if(page==='write'&&!writeWord)nextWrite();stats();}
-document.querySelectorAll('[data-page],[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.page||b.dataset.go));
+const validPage = page =>
+    !!document.getElementById(page)?.classList.contains('page');
+
+function show(page, updateAddress = true) {
+    if (!validPage(page)) {
+        page = 'home';
+    }
+
+    if (updateAddress && location.hash !== '#' + page) {
+        history.pushState(null, '', '#' + page);
+    }
+
+    document.querySelectorAll('.page').forEach(p => {
+        p.hidden = p.id !== page;
+    });
+
+    document.querySelectorAll('nav button').forEach(b => {
+        b.classList.toggle('active', b.dataset.page === page);
+    });
+
+    if (page === 'dictionary') {
+        dictionary();
+    }
+
+    if (page === 'mywords') {
+        renderCustom();
+    }
+
+    if (page === 'favorites') {
+        renderWords('favList',
+            WORDS.filter(w => state.favorites.includes(w.id)));
+    }
+
+    if (page === 'mistakes') {
+        renderWords('mistakeList',
+            WORDS.filter(w => state.mistakes.includes(w.id)));
+    }
+
+    if (page === 'cards' && !cardQueue.length) {
+        initCards();
+    }
+
+    if (page === 'write' && !writeWord) {
+        nextWrite();
+    }
+
+    stats();
+}
+
+window.addEventListener('hashchange', () => {
+    show(location.hash.slice(1), false);
+});document.querySelectorAll('[data-page],[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.page||b.dataset.go));
 function theme(){document.documentElement.classList.toggle('dark',state.theme==='dark');}
 $('theme').onclick=()=>{state.theme=state.theme==='dark'?'light':'dark';theme();save();};
 function randomWord(){const w=pick(WORDS);$('dailyWord').textContent=w.en;$('dailyMeaning').textContent=w.sk;}
@@ -51,18 +101,139 @@ for(const id of ['dictionaryCategory','cardCategory','quizCategory','writeCatego
 for(const id of ['customCategory','bulkCategory'])fillCategories(id);
 let editingId=null;
 function message(text,error=false){$('customMessage').textContent=text;$('customMessage').className=error?'bad':'good';}
-function clearEditor(){editingId=null;$('customForm').reset();$('customCategory').value='Bežná angličtina';$('wordFormTitle').textContent='Pridať nové slovíčko';$('customSubmit').textContent='Pridať slovíčko';$('cancelEdit').hidden=true;}
-function refreshAfterChange(){rebuildWords();save();renderCustom();dictionary();initCards();nextWrite();quiz=[];qi=0;score=0;answered=false;$('quizArea').textContent='Slovník sa aktualizoval. Spusti nový test.';randomWord();}
-function editWord(w){editingId=w.id;$('customEn').value=w.en;$('customSk').value=w.sk;$('customExample').value=w.example||'';$('customCategory').value=w.category;$('wordFormTitle').textContent='Upraviť slovíčko';$('customSubmit').textContent='Uložiť zmeny';$('cancelEdit').hidden=false;$('customEn').focus();}
+function clearEditor() {
+    // Zapamatanie vybranej kategorie
+    const category = $('customCategory').value;
+
+    editingId = null;
+
+    // Vycistenie formulara
+    $('customForm').reset();
+
+    // Obnovenie vybranej kategorie
+    $('customCategory').value = validCategory(category);
+
+    $('wordFormTitle').textContent = 'Pridať nové slovíčko';
+    $('customSubmit').textContent = 'Pridať slovíčko';
+    $('cancelEdit').hidden = true;
+}function refreshAfterChange() {
+    // Zapamatanie aktualnej podstranky
+    const activePage =
+        document.querySelector('.page:not([hidden])')?.id
+        || 'home';
+
+    // Aktualizacia slovnika
+    rebuildWords();
+    save();
+
+    renderCustom();
+    dictionary();
+
+    // Obnovenie karticiek
+    cardQueue = [];
+    cardIndex = 0;
+    flipped = false;
+
+    // Obnovenie pisania
+    writeWord = null;
+
+    // Obnovenie testov
+    quiz = [];
+    qi = 0;
+    score = 0;
+    answered = false;
+
+    $('quizArea').textContent =
+        'Slovník sa aktualizoval. Spusti nový test.';
+
+    randomWord();
+
+    // Zobrazenie povodnej podstranky
+    show(activePage, false);
+}function editWord(w){editingId=w.id;$('customEn').value=w.en;$('customSk').value=w.sk;$('customExample').value=w.example||'';$('customCategory').value=w.category;$('wordFormTitle').textContent='Upraviť slovíčko';$('customSubmit').textContent='Uložiť zmeny';$('cancelEdit').hidden=false;$('customEn').focus();}
 function deleteWord(w){if(!confirm('Odstrániť slovíčko '+w.en+'?'))return;state.customWords=state.customWords.filter(x=>x.id!==w.id);for(const key of ['known','favorites','mistakes'])state[key]=state[key].filter(id=>id!==w.id);if(editingId===w.id)clearEditor();refreshAfterChange();message('Slovíčko bolo odstránené.');}
 function renderCustom(){const q=normalize($('customSearch').value);const c=$('myCategory').value;const items=state.customWords.filter(w=>(c==='all'||c==='custom'||w.category===c)&&normalize(w.en+' '+w.sk+' '+w.example).includes(q)).sort((a,b)=>a.en.localeCompare(b.en,'en'));$('customCount').textContent=state.customWords.length+' pridaných · '+items.length+' zobrazených';const root=$('customList');root.replaceChildren();if(!items.length){root.append(el('p',state.customWords.length?'Žiadne zodpovedajúce slová.':'Zatiaľ nemáš pridané vlastné slovíčka.','muted'));return;}for(const w of items){const card=el('article',undefined,'word custom-word'),body=el('div'),buttons=el('div',undefined,'word-buttons');body.append(el('h3',w.en),el('p',w.sk),el('small',w.category));if(w.example)body.append(el('p',w.example,'example'));const edit=el('button','Upraviť','secondary'),del=el('button','Zmazať','secondary');edit.onclick=()=>editWord(w);del.onclick=()=>deleteWord(w);buttons.append(edit,del);card.append(body,buttons);root.append(card);}}
 $('customSearch').oninput=renderCustom;$('myCategory').onchange=renderCustom;$('cancelEdit').onclick=clearEditor;
-$('customForm').onsubmit=e=>{e.preventDefault();const w=cleanWord({en:$('customEn').value,sk:$('customSk').value,example:$('customExample').value,category:$('customCategory').value});if(!w){message('Vyplň platné anglické slovo a slovenský preklad.',true);return;}if(WORDS.some(x=>x.id===w.id&&x.id!==editingId)){message('Toto slovo už v slovníku existuje.',true);return;}if(editingId){const old=editingId;state.customWords=state.customWords.map(x=>x.id===old?w:x);for(const key of ['known','favorites','mistakes'])state[key]=state[key].map(id=>id===old?w.id:id);}else state.customWords.push(w);const edited=!!editingId;clearEditor();refreshAfterChange();message(edited?'Zmeny boli uložené.':'Slovíčko bolo pridané.');};
-function parseLines(str,category){return str.replace(/^\uFEFF/,'').split(/\r?\n/).filter(s=>s.trim()).map(line=>{const parts=line.split('|');if(parts.length<2||parts.length>4)return null;const [en,sk,example='',cat='']=parts;return {en,sk,example,category:cat.trim()||category};});}
+$('customForm').onsubmit = e => {
+    // Zabranenie obnoveniu stranky
+    e.preventDefault();
+
+    const w = cleanWord({
+        en: $('customEn').value,
+        sk: $('customSk').value,
+        example: $('customExample').value,
+        category: $('customCategory').value
+    });
+
+    // Kontrola vstupov
+    if (!w) {
+        message(
+            'Vyplň platné anglické slovo a slovenský preklad.',
+            true
+        );
+        return;
+    }
+
+    // Kontrola duplicit
+    if (WORDS.some(x => x.id === w.id && x.id !== editingId)) {
+        message('Toto slovo už v slovníku existuje.', true);
+        return;
+    }
+
+    // Uprava existujuceho slovicka
+    if (editingId) {
+        const old = editingId;
+
+        state.customWords = state.customWords.map(x =>
+            x.id === old ? w : x
+        );
+
+        for (const key of ['known', 'favorites', 'mistakes']) {
+            state[key] = state[key].map(id =>
+                id === old ? w.id : id
+            );
+        }
+    } else {
+        // Pridanie noveho slovicka
+        state.customWords.push(w);
+    }
+
+    const edited = !!editingId;
+
+    // Vycistenie formulara
+    clearEditor();
+
+    // Aktualizacia bez zmeny podstranky
+    refreshAfterChange();
+
+    // Informacia o ulozeni
+    message(
+        edited
+            ? 'Zmeny boli uložené.'
+            : 'Slovíčko bolo pridané.'
+    );
+
+    // Presunutie kurzora na anglicke slovo
+    $('customEn').focus({
+        preventScroll: true
+    });
+};function parseLines(str,category){return str.replace(/^\uFEFF/,'').split(/\r?\n/).filter(s=>s.trim()).map(line=>{const parts=line.split('|');if(parts.length<2||parts.length>4)return null;const [en,sk,example='',cat='']=parts;return {en,sk,example,category:cat.trim()||category};});}
 function addBatch(rows){const ids=new Set(WORDS.map(w=>w.id));let added=0,duplicates=0,invalid=0;for(const row of rows){const w=cleanWord(row);if(!w){invalid++;continue;}if(ids.has(w.id)){duplicates++;continue;}ids.add(w.id);state.customWords.push(w);added++;}if(added)refreshAfterChange();message(`Pridané: ${added} · Duplicity: ${duplicates} · Neplatné: ${invalid}`,!added&&invalid>0);return {added,duplicates,invalid};}
 $('bulkForm').onsubmit=e=>{e.preventDefault();const result=addBatch(parseLines($('bulkText').value,$('bulkCategory').value));if(!result.invalid)$('bulkText').value='';};
 function exportWords(items,name){const data={version:2,words:items.map(({en,sk,example='',category})=>({en,sk,example,category}))};const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=el('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 $('exportCustom').onclick=()=>exportWords(state.customWords,'english-lab-moje-slova.json');$('exportAll').onclick=()=>exportWords(WORDS,'english-lab-slovnik.json');
 $('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>5*1024*1024)throw Error('Súbor je väčší ako 5 MB.');const text=(await file.text()).replace(/^\uFEFF/,'');let rows;if(file.name.toLowerCase().endsWith('.json')||/^[\s]*[\[{]/.test(text)){const obj=JSON.parse(text);rows=Array.isArray(obj)?obj:obj.words;if(!Array.isArray(rows))throw Error('JSON musí obsahovať zoznam words.');}else rows=parseLines(text,$('bulkCategory').value);addBatch(rows);}catch(err){message('Import sa nepodaril: '+err.message,true);}finally{e.target.value='';}};
 
-theme();stats();randomWord();dictionary();initCards();nextWrite();renderCustom();$('quizArea').textContent='Vyber počet otázok a klikni na Nový test.';
+theme();
+stats();
+randomWord();
+dictionary();
+initCards();
+nextWrite();
+renderCustom();
+
+$('quizArea').textContent =
+    'Vyber počet otázok a klikni na Nový test.';
+
+// Obnovenie poslednej otvorenej podstranky
+show(location.hash.slice(1), false);
