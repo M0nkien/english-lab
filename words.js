@@ -469,6 +469,29 @@ Oversize|Nadmerná veľkosť, nadrozmerný.
 Lobsters|Homáre, morské kôrovce.
 Murdered|Zavraždený, zavraždil.
 Imposter|Podvodník, osoba vydávajúca sa za niekoho iného.
+Her|Jej, ju, ňou.
+Ked|Kuklorodka ovčia – parazitický hmyz.
+Bed|Posteľ, lôžko.
+Web|Pavučina, sieť, web.
+Dear|Drahý, milý, vážený.
+Peas|Hrášok, zrná hrachu.
+Same|Rovnaký, ten istý.
+Base|Základ, základňa, podstava.
+Goose|Hus.
+Chins|Brady – časti tváre.
+Kills|Zabíja, usmrcuje.
+Fresh|Čerstvý, svieži, nový.
+Lifter|Zdvíhač, vzpierač.
+Plumbs|Meria hĺbku, skúma do hĺbky.
+Public|Verejný, verejnosť.
+Seating|Sedenie, usporiadanie sedadiel.
+Persons|Osoby.
+Polemic|Polemika, ostrá názorová kritika.
+Problem|Problém, ťažkosť.
+Dreaming|Snívanie, snívajúci.
+Detected|Odhalený, zistený, zaznamenaný.
+Deceives|Klame, zavádza, podvádza.
+Decisive|Rozhodujúci, rozhodný, rázny.
 `;
 // Duplicity sa odstránia; prvý preklad zostáva zachovaný.
 const WORDS = [...new Map(rawWords.trim().split('\n').map(line => {
