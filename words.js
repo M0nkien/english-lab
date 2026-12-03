@@ -492,6 +492,20 @@ Dreaming|Snívanie, snívajúci.
 Detected|Odhalený, zistený, zaznamenaný.
 Deceives|Klame, zavádza, podvádza.
 Decisive|Rozhodujúci, rozhodný, rázny.
+Guitarist|Gitarista.
+Singer|Spevák, speváčka.
+Pianist|Klavirista.
+Bassist|Basgitarista.
+Band|Hudobná skupina, kapela.
+Dancer|Tanečník, tanečnica.
+Song|Pieseň, pesnička.
+Musician|Hudobník.
+Performer|Interpret, účinkujúci.
+Artist|Umelec.
+Vocalist|Spevák, vokalista.
+Composer|Hudobný skladateľ.
+Instrumentalist|Inštrumentalista.
+Keyboardist|Klávesista.
 `;
 // Duplicity sa odstránia; prvý preklad zostáva zachovaný.
 const WORDS = [...new Map(rawWords.trim().split('\n').map(line => {
