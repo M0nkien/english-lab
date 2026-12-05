@@ -506,6 +506,32 @@ Vocalist|Spevák, vokalista.
 Composer|Hudobný skladateľ.
 Instrumentalist|Inštrumentalista.
 Keyboardist|Klávesista.
+Med|Liek – neformálna skratka od medication.
+Feg|Dielik pomaranča – zriedkavé nárečové slovo.
+Pule|Fňukať, nariekať – zriedkavé sloveso.
+Luds|Množné číslo od lud – tradičné oslovenie sudcu.
+Lung|Jedna časť pľúc, dýchací orgán.
+Lives|Životy; žije, býva.
+Chess|Šach – strategická hra.
+Bless|Požehnať, žehnať.
+Insert|Vložiť, zasunúť.
+Fishers|Rybári, ľudia loviaci ryby.
+Gingers|Ryšaví ľudia (neformálne); druhy zázvoru.
+Minimum|Minimum, najmenšie množstvo alebo najnižšia hodnota.
+Shortage|Nedostatok niečoho, napríklad vody alebo potravín.
+Helium|Hélium – ľahký vzácny plyn.
+Magnesium|Horčík – chemický prvok Mg.
+Calcium|Vápnik – chemický prvok Ca.
+Iron|Železo – kov, chemický prvok Fe.
+Copper|Meď – vodivý kov, chemický prvok Cu.
+Water|Voda.
+Diamond|Diamant – kryštalická forma uhlíka.
+Tunnel|Tunel – podzemný priechod.
+Hydrogen|Vodík – najľahší chemický prvok.
+Carbon|Uhlík – chemický prvok C.
+Neon|Neón – vzácny plyn.
+Argon|Argón – vzácny plyn.
+Neutron|Neutrón – elektricky neutrálna častica v jadre atómu.
 `;
 // Duplicity sa odstránia; prvý preklad zostáva zachovaný.
 const WORDS = [...new Map(rawWords.trim().split('\n').map(line => {
