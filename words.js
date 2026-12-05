@@ -537,3 +537,4 @@ Neutron|Neutrón – elektricky neutrálna častica v jadre atómu.
 const WORDS = [...new Map(rawWords.trim().split('\n').map(line => {
   const [en, sk] = line.split('|'); return {id:en.toLowerCase(),en,sk};
 }).reverse().map(w=>[w.id,w])).values()].sort((a,b)=>a.en.localeCompare(b.en,'en'));
+
