@@ -532,6 +532,101 @@ Carbon|Uhlík – chemický prvok C.
 Neon|Neón – vzácny plyn.
 Argon|Argón – vzácny plyn.
 Neutron|Neutrón – elektricky neutrálna častica v jadre atómu.
+GIF|Obrázkový formát podporujúci aj jednoduché animácie.
+Sow|Siať, vysievať; prasnica.
+Box|Krabica, škatuľa; boxovať.
+Boy|Chlapec.
+Job|Práca, zamestnanie.
+You|Ty, vy.
+Joy|Radosť.
+Bob|Pohupovať sa, krátko sa ponárať a vynárať.
+Coy|Ostýchavý, zdržanlivý; predstierajúci nesmelosť.
+Zoo|Zoologická záhrada.
+Con|Podvod; oklamať; aj nevýhoda.
+Cob|Kukuričný klas bez zŕn; aj druh koňa.
+Drew|Kreslil, nakreslil alebo potiahol – minulý čas slovesa draw.
+Boss|Šéf, nadriadený.
+More|Viac.
+Core|Jadro, podstata, základ.
+Gore|Preliata krv, krvavé násilie; prebodnúť rohom.
+Pore|Pór, drobný otvor; pore over znamená pozorne študovať.
+Yore|Dávne časy – najmä vo výraze of yore.
+Diner|Hosť reštaurácie; malá neformálna reštaurácia.
+Siren|Siréna, výstražný zvuk; aj mytologická bytosť.
+Siege|Obliehanie mesta alebo pevnosti.
+Sieve|Sito, sitko; preosievať.
+Clever|Šikovný, bystrý, inteligentný.
+Lonely|Osamelý, cítiaci sa sám.
+Saliva|Sliny.
+Housers|Ľudia poskytujúci ubytovanie – zriedkavé slovo.
+Bouncer|Vyhadzovač, člen ochranky pri vstupe do podniku.
+Coucher|Pracovník prenášajúci mokré hárky papieroviny na plstenú podložku – zriedkavý odborný výraz.
+Voucher|Poukaz, kupón, poukážka.
+Dolomite|Dolomit – minerál alebo hornina.
+Document|Dokument, písomnosť; zdokumentovať.
+Dominate|Dominovať, ovládať, prevládať.
+Domestic|Domáci, vnútroštátny; týkajúci sa domácnosti.
+Tour|Prehliadka, zájazd, turné; cestovať po miestach.
+Toad|Ropucha.
+Glacier|Ľadovec – pomaly sa pohybujúca masa ľadu.
+Secondary|Sekundárny, druhotný, vedľajší; stredoškolský.
+Survive|Prežiť, zostať nažive.
+Servile|Servilný, otrocky poddajný, prehnane úslužný.
+Procrustean|Prokrustovský – násilne prispôsobujúci rôzne veci jednej pevnej norme.
+Split|Rozdeliť, rozštiepiť; rozdelenie.
+Crack|Prasklina, trhlina; prasknúť.
+Branch|Vetva, odbočka, pobočka.
+Divide|Rozdeliť, oddeliť.
+Opening|Otvor, otvorenie; voľné pracovné miesto.
+Crevice|Štrbina, úzka puklina.
+Fissure|Trhlina, puklina.
+Intersection|Križovatka, priesečník.
+Junction|Spojenie, uzol, križovatka.
+Rift|Trhlina, rozkol, vážna nezhoda.
+Fork|Vidlička, rozvetvenie cesty; rozdvojiť sa.
+Door|Dvere.
+Window|Okno.
+Car|Auto, automobil.
+Knife|Nôž.
+Shovel|Lopata; odhadzovať lopatou.
+Division|Rozdelenie, delenie; divízia.
+Separation|Oddelenie, odlúčenie.
+Fracture|Zlomenina, prasklina; zlomiť.
+Branching|Rozvetvenie, vetvenie.
+Crossroads|Križovatka; prenesene rozhodujúci životný moment.
+Path|Cesta, chodník, trasa.
+Road|Cesta, vozovka.
+Valley|Údolie.
+Canyon|Kaňon, hlboké údolie so strmými stenami.
+Chasm|Priepasť, hlboká trhlina; veľký rozdiel.
+Fault|Chyba, vina; geologický zlom.
+Rupture|Pretrhnutie, prasknutie; pretrhnúť.
+Bridge|Most; premostiť.
+Passage|Priechod, prechod; úryvok textu.
+Portal|Portál, brána.
+Boundary|Hranica, medza.
+Barrier|Prekážka, bariéra.
+Hole|Diera, otvor.
+Edge|Okraj, hrana, ostrie.
+Conflict|Konflikt, spor, rozpor.
+Desert|Púšť; opustiť, zbehnúť.
+Terrain|Terén, povrch krajiny.
+Landscape|Krajina, scenéria.
+Mountain|Hora, vrch.
+Gorge|Roklina, tiesňava; prejedať sa.
+Basin|Kotlina, panva, povodie; umývadlo.
+Savannah|Savana – trávnatá krajina s roztrúsenými stromami.
+Plains|Roviny, pláne.
+Steppe|Step – rozsiahla trávnatá krajina.
+Dune|Piesočná duna.
+Oasis|Oáza.
+Cliff|Útes, strmá skalná stena.
+Ravine|Roklina, úzka hlboká dolina.
+Ridge|Hrebeň, vyvýšený pás.
+Highland|Vysočina, hornatá oblasť.
+Badlands|Pustá, silne erodovaná krajina.
+Outback|Odľahlé austrálske vnútrozemie.
+Tundra|Tundra – chladná bezlesná krajina.
 `;
 // Duplicity sa odstránia; prvý preklad zostáva zachovaný.
 const WORDS = [...new Map(rawWords.trim().split('\n').map(line => {
