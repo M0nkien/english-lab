@@ -627,6 +627,48 @@ Highland|Vysočina, hornatá oblasť.
 Badlands|Pustá, silne erodovaná krajina.
 Outback|Odľahlé austrálske vnútrozemie.
 Tundra|Tundra – chladná bezlesná krajina.
+Lit|Osvetlený, zapálený – minulý tvar slovesa light; slangovo skvelý.
+Gut|Črevo, vnútornosti; odvaha (guts); vypitvať.
+Fet|Priniesť, doniesť – archaické sloveso.
+Jet|Prúdové lietadlo, tryska, prúd kvapaliny alebo plynu.
+Gled|Luňák, dravý vták – zriedkavý škótsky výraz.
+Glue|Lepidlo; lepiť.
+Grown|Vyrastený, dospelý – tretí tvar slovesa grow.
+Score|Skóre, výsledok, počet bodov; skórovať.
+Funner|Zábavnejší – neformálny tvar, bežnejšie more fun.
+Output|Výstup, výstupné údaje; produkcia.
+Plumber|Inštalatér, vodoinštalatér.
+Reverse|Obrátiť, zvrátiť; opačný smer, spiatočka.
+Dreamer|Snílek, človek s veľkými predstavami.
+Average|Priemer, priemerný.
+Workings|Fungovanie, vnútorný mechanizmus; postup výpočtu.
+Comedian|Komik, zabávač.
+Romantic|Romantický; romantik.
+Onion|Cibuľa.
+Garlic|Cesnak.
+Tomato|Paradajka.
+Pepper|Paprika; čierne korenie.
+Potato|Zemiak.
+Carrot|Mrkva.
+Cabbage|Kapusta.
+Spinach|Špenát.
+Curry|Kari – koreninová zmes alebo jedlo s korenenou omáčkou.
+Chicken|Kurča, sliepka; kuracie mäso.
+Cucumber|Uhorka.
+Zucchini|Cuketa (americká angličtina).
+Fry|Smažiť, vyprážať.
+Burger|Burger, hamburger.
+Rice|Ryža.
+Turkey|Morka, morčacie mäso; s veľkým T aj Turecko.
+Fish|Ryba; loviť ryby.
+Chip|Čips, hranolka; čip, úlomok.
+Parrot|Papagáj; bezmyšlienkovito opakovať.
+Yard|Dvor, záhrada; yard – jednotka dĺžky.
+Waffle|Vafľa; hovoriť zdĺhavo a neurčito.
+Elaborate|Podrobný, prepracovaný; rozviesť, podrobne vysvetliť.
+Disdain|Pohŕdanie, opovrhnutie; pohŕdať.
+Delates|Udáva, obviňuje, oznamuje previnenie – zriedkavý tvar slovesa delate.
+Delitescence|Skrytosť, stav ukrytia alebo utajenia – veľmi zriedkavé slovo.
 `;
 // Duplicity sa odstránia; prvý preklad zostáva zachovaný.
 const WORDS = [...new Map(rawWords.trim().split('\n').map(line => {
